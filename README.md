@@ -6,6 +6,18 @@ Simulação baseada em agentes, em Python e Mesa, de uma única cidade. Pergunta
 
 Cenário sem redistribuição: estações reais, pedidos sintéticos com horas de ponta e fluxos assimétricos periferia↔centro, viagens e devoluções. Inclui uma interface gráfica Mesa/Solara. Ainda não inclui veículos, manutenção, preços ou meteorologia.
 
+### Últimas alterações
+
+- **Procura ao longo do dia:** a simulação começa às 00:00; quase não há pedidos de madrugada e há picos por volta das 8h e das 17h–18h (`--profile peaks`). A média diária mantém-se em `--demand-rate`.
+- **Fluxos assimétricos:** de manhã as viagens saem mais da periferia para o centro; ao fim da tarde, o contrário (`--asymmetry`, de 0 a 1). Isto esvazia umas estações e enche outras, que é o desequilíbrio que a redistribuição deve corrigir.
+- **Indicadores mais detalhados:** além da média da cidade, o resumo e a interface mostram o atendimento nas horas de ponta e fora delas, a pior estação, as devoluções falhadas e as horas com estações vazias ou cheias. Num dia típico, a média ronda 88%, mas a pior estação fica abaixo de 60%.
+- **Interface:** relógio do dia, gráfico da procura esperada por hora, coluna de centralidade e controlos para o perfil e a assimetria.
+- **Testes:** 13 verificações automáticas (eram 5).
+
+### Próximo passo
+
+Adicionar **um veículo de redistribuição** (etapa 3): um agente com capacidade limitada, que se desloca entre estações com tempos de viagem explícitos, recolhe bicicletas das estações cheias e leva-as às vazias. Depois disso, comparar o cenário sem redistribuição com horários fixos e com limiares de ocupação, mantendo a mesma procura e a mesma frota (etapa 4).
+
 ## Dados
 
 `data/stations.csv` contém 13 192 registos e 266 valores distintos de `city_id`. A cidade inicial é **442**, com 15 estações e soma de `bike_racks` de 183. Todas têm capacidade positiva.
